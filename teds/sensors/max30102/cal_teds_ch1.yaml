@@ -1,0 +1,19 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: MAX30102 ch1 = photocurrent of reflected RED LED light
+#
+# From datasheet Table 5 "SpO2 ADC Range Control (18-Bit Resolution)":
+#   SPO2_ADC_RGE = 01 → LSB SIZE 15.63 pA / FULL SCALE 4096 nA
+# Check: 4096nA / 2^18 = 15.625 pA/count (matches 15.63 pA in the table)
+#
+# So the photocurrent is a pure scale I[A] = 15.625e-12 * raw (no offset).
+# The coefficient depends on SPO2_ADC_RGE, so the EUASTEDS init must set
+# ADC_RGE=01 (just as the VEML7700 slope assumes its GAIN/IT settings).
+#
+# Heart rate and SpO2 are computed by separate algorithms distributed by Maxim
+# and are outside the scope of this channel.
+
+calibration:
+  intercept: 0.0
+  slope: 1.5625e-11    # 15.625 pA/count (SPO2_ADC_RGE=01)

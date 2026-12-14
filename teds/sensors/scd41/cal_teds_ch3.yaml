@@ -1,0 +1,13 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: SCD41 ch3 = relative humidity
+# raw = 16-bit unsigned (RH_word)
+#
+# Conversion: RH [-] = intercept + slope × raw
+#   Datasheet Section 3.5.2: RH[%] = 100 × word[2] / 2^16
+#   → dimensionless ratio (0–1): RH = raw / 65536
+
+calibration:
+  intercept: 0.0
+  slope: 0.0000152588       # a1 = 1 / 65536

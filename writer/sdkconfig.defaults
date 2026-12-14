@@ -1,0 +1,5 @@
+# No target here: the writer runs on any ESP32-series chip (default esp32).
+# Select another with `python tools/dev.py writer idf set-target <chip>`.
+
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

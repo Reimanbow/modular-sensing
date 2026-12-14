@@ -1,0 +1,77 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS — BH1750FVI illuminance (ch1)
+# Section 6.5, Table 19
+# TEDS access code: 0x03
+#
+# Sensor: BH1750FVI (ROHM Semiconductor)
+# Datasheet: bh1750fvi-e-186247.pdf
+# Measurement mode: Continuous H-Resolution Mode 1 (0x10)
+
+cal_key: 1  # CAL_SUPPLIED: the TIM returns 16-bit raw data; the NCAP converts with lux = raw/1.2
+
+chan_type: 0  # Sensor
+
+# Physical unit: lux [lx] = cd · sr · m⁻²
+physical_units:
+  unit_type: 0       # PUI_SI_UNITS
+  radians: 0
+  steradians: 1      # sr^1 (encoded = 1*2+128 = 130)
+  meters: -2         # m^-2 (encoded = -2*2+128 = 124)
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 1        # cd^1 (encoded = 1*2+128 = 130)
+  units_ext: 0
+
+# LowLimit (Type 13) - REQUIRED(Fatal) - Float32 [lx]
+#   Minimum illuminance: 1 lx (datasheet: standard measurement range 1~65535 lx)
+low_limit: 1.0
+
+# HiLimit (Type 14) - REQUIRED(Fatal) - Float32 [lx]
+#   Maximum illuminance: 65535 / 1.2 ≈ 54612 lx
+hi_limit: 54612.0
+
+# OError (Type 15) - REQUIRED(Non-fatal) - Float32 [lx]
+#   Accuracy: ±20% (datasheet Features: "Small measurement variation +/-20%")
+#   At 1000 lx: ±200 lx
+o_error: 200.0
+
+self_test: 0
+m_range: null
+
+# Sample: 16-bit unsigned integer (MSB first)
+sample:
+  dat_model: 1   # N-octet unsigned integer
+  mod_lenth: 2   # 2 bytes (16 bits)
+  sig_bits: 16
+
+data_set: null
+
+# Timing: Continuous H-Resolution Mode 1
+# Max measurement time for the first and each update: 180 ms (datasheet Table 1)
+update_t:  0.180
+w_setup_t: null
+r_setup_t: 0.180
+s_period:  0.200   # 180 ms + margin
+warm_up_t: 0.001   # Wait after power-on (very short)
+r_delay_t: 0.200
+test_time: null
+
+time_src: null
+in_prop_dl: null
+out_prop_d: null
+ts_error: null
+
+sampling:
+  samp_mode: 16   # bit4 = Immediate operation (NCAP-driven)
+  s_default: null
+
+data_xmit: null
+buffered: null
+end_of_set: null
+edge_rpt: null
+act_halt: null
+directon: null
+d_angles: null
+es_option: null

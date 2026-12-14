@@ -1,0 +1,11 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: DS18B20 + DS2484 ch1 = temperature
+# raw = scratchpad temperature (signed 16-bit, 12-bit resolution 0.0625 °C/LSB)
+#   T[K] = 273.15 + 0.0625 × raw
+# Example: raw=0x0190 (400) → 25.0 °C → 298.15 K; raw=0xFF5E (−162) → −10.125 °C
+
+calibration:
+  intercept: 273.15
+  slope: 0.0625

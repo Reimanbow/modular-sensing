@@ -1,0 +1,15 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: AS5600 ch1 = magnetic absolute angle
+#
+# Conversion: θ [rad] = intercept + slope × raw
+#   raw: 12-bit unsigned (0-4095)
+#   1 LSB = 360°/4096 = 2π/4096 ≈ 1.5340e-3 rad
+#   slope = 1.5340e-3 rad/LSB, intercept = 0.0
+#
+# Example: raw=2048 → θ = 2048×1.5340e-3 ≈ 3.1416 rad = 180°
+
+calibration:
+  intercept: 0.0
+  slope: 1.5340e-3

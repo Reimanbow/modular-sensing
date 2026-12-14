@@ -1,0 +1,15 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: MLX90614 ch2 = TA (ambient temperature)
+# raw = 15-bit unsigned (bit14-0, MSbit cleared with AND)
+#
+# Conversion: T[K] = intercept + slope × raw
+#   slope     = 0.02  (0.02°K/LSB, Section 4.1.8.1)
+#   (K value from zero)
+#
+# Example: raw=14908 (0x3A3C) → T = 0 + 14908 × 0.02 = 298.16K = 25.01°C
+
+calibration:
+  intercept: 0.0
+  slope: 0.02     # 0.02K/LSB (= 0.02°C/LSB)

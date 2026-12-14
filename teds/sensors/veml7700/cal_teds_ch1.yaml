@@ -1,0 +1,12 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: VEML7700 ch1 = illuminance (ALS)
+# raw = ALS 16-bit raw value (GAIN=x1, IT=100ms)
+#
+# Datasheet conversion: lux = resolution × raw
+#   GAIN=x1, IT=100ms → resolution = 0.0672 lx/count
+
+calibration:
+  intercept: 0.0             # a0 [lx]
+  slope: 0.0672              # a1 (GAIN=x1, IT=100ms)

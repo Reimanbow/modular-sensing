@@ -1,0 +1,79 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS — BMP388 pressure (ch2)
+# Section 6.5, Table 19
+# TEDS access code: 0x03
+#
+# Sensor: BMP388 (Bosch Sensortec)
+# Datasheet: bst-bmp388-ds001.pdf
+# Measurement mode: Forced mode, OSR x4(pressure)/x1(temperature), IIR off
+#
+# ch2 = pressure
+#   READ reads the pressure data registers 0x04-0x06 (press_xlsb, press_lsb, press_msb), byte-swaps them and returns R0
+#   Conversion to a physical value needs per-device NVM coefficients and a polynomial, which a linear Calibration TEDS cannot express, so there is none
+
+cal_key: 1  # CAL_SUPPLIED: the TIM returns 24-bit raw data; conversion to a physical value is not provided
+
+chan_type: 0  # Sensor
+
+# Physical unit: pascal [Pa] = kg^1 · m^-1 · s^-2
+physical_units:
+  unit_type: 0      # PUI_SI_UNITS
+  radians: 0
+  steradians: 0
+  meters: -1        # m^-1 (encoded = -1*2+128 = 126)
+  kilograms: 1      # kg^1 (encoded = 1*2+128 = 130)
+  seconds: -2       # s^-2 (encoded = -2*2+128 = 124)
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# LowLimit (Type 13) - REQUIRED(Fatal) - Float32 [Pa]
+#   300 hPa = 30000 Pa (datasheet: operating range 300~1250 hPa)
+low_limit: 30000.0
+
+# HiLimit (Type 14) - REQUIRED(Fatal) - Float32 [Pa]
+#   1250 hPa = 125000 Pa
+hi_limit: 125000.0
+
+# OError (Type 15) - REQUIRED(Non-fatal) - Float32 [Pa]
+#   typical ±0.5 hPa = 50 Pa (datasheet: relative accuracy ±0.5 hPa RMS)
+o_error: 50.0
+
+self_test: 0
+m_range: null
+
+# Sample: 24-bit unsigned integer
+sample:
+  dat_model: 1   # N-octet unsigned integer
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register (lower 24 bits valid)
+  sig_bits: 24
+
+data_set: null
+
+# Timing: Forced mode OSR x4/x1, IIR off (same as ch1)
+update_t: 0.013
+w_setup_t: null
+r_setup_t: 0.013
+s_period: 0.020
+warm_up_t: 0.002
+r_delay_t: 0.020
+test_time: null
+
+time_src: null
+in_prop_dl: null
+out_prop_d: null
+ts_error: null
+
+sampling:
+  samp_mode: 16   # bit4 = Immediate operation
+  s_default: null
+
+data_xmit: null
+buffered: null
+end_of_set: null
+edge_rpt: null
+act_halt: null
+directon: null
+d_angles: null
+es_option: null

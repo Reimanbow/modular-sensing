@@ -1,0 +1,12 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: VEML7700 ch2 = WHITE
+# raw = WHITE 16-bit raw value (GAIN=x1, IT=100ms)
+#
+# The datasheet gives no lx/count value for WHITE alone, so the conversion is identity.
+# The raw value is output as is (treated as unit=unknown).
+
+calibration:
+  intercept: 0.0
+  slope: 1.0

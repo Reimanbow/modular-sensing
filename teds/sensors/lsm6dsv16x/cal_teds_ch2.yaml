@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: LSM6DSV16X ch2 = Accel Y
+# FS=±4g, sensitivity=0.122 mg/LSB → 0.001196 m/s²/LSB
+
+calibration:
+  intercept: 0.0
+  slope: 0.001196

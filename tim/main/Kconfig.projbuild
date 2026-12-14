@@ -1,0 +1,143 @@
+menu "TIM application"
+
+    config IEEE1451_TIM_DUMMY_MODE
+        bool "Dummy mode (no sensor hardware)"
+        default n
+        help
+            Bypass the TCA9548A, the module EEPROMs and the sensors.
+            The TIM exposes fixed channels that return hardcoded bytes,
+            to check the communication stack without hardware.
+
+    menu "I2C bus"
+        depends on !IEEE1451_TIM_DUMMY_MODE
+
+        config IEEE1451_TIM_I2C_SCL_PIN
+            int "SCL GPIO number"
+            default 11
+            help
+                GPIO for I2C SCL. 11 on the WTIM board, 9 on the
+                ESP32-H2-DevKitM-1.
+
+        config IEEE1451_TIM_I2C_SDA_PIN
+            int "SDA GPIO number"
+            default 10
+            help
+                GPIO for I2C SDA. 10 on the WTIM board, 8 on the
+                ESP32-H2-DevKitM-1.
+
+        config IEEE1451_TIM_I2C_FREQ_HZ
+            int "I2C clock frequency (Hz)"
+            default 100000
+            range 10000 400000
+
+        config IEEE1451_TIM_TCA9548A_ADDR
+            hex "TCA9548A I2C address"
+            default 0x70
+            range 0x70 0x77
+            help
+                Address of the I2C multiplexer, set by its A0-A2 pins.
+
+    endmenu
+
+    choice IEEE1451_TIM_READ_IMPL
+        prompt "Sensor READ implementation"
+        default IEEE1451_TIM_READ_SCRIPT
+        depends on !IEEE1451_TIM_DUMMY_MODE
+        help
+            How a channel read is carried out. Module scan, TEDS, INIT
+            scripts and channel mapping are the same in both cases.
+
+        config IEEE1451_TIM_READ_SCRIPT
+            bool "SCRIPT_READ from the module EEPROM"
+            help
+                Run the module's SCRIPT_READ with the I2C script runtime.
+                Normal operation; any module works without firmware change.
+
+        config IEEE1451_TIM_READ_NATIVE
+            bool "Hardcoded driver (comparison only)"
+            help
+                Replace SCRIPT_READ with a driver compiled into the
+                firmware, for comparing the script runtime with a
+                conventional sensor-specific implementation. Only the
+                sensor selected below can be read; other modules return
+                errors. The driver mirrors the script's transactions,
+                waits and polling, and returns the same raw bytes.
+    endchoice
+
+    choice IEEE1451_TIM_NATIVE_SENSOR
+        prompt "Hardcoded sensor"
+        default IEEE1451_TIM_NATIVE_MCP9808
+        depends on IEEE1451_TIM_READ_NATIVE
+        help
+            Sensor read by the hardcoded driver. It is fixed at build time
+            because some sensors share an I2C address (MCP9808 and DS2484
+            both use 0x18).
+
+        config IEEE1451_TIM_NATIVE_MCP9808
+            bool "MCP9808"
+        config IEEE1451_TIM_NATIVE_SHT30
+            bool "SHT30"
+        config IEEE1451_TIM_NATIVE_ADS1115_TMP36
+            bool "ADS1115 + TMP36"
+        config IEEE1451_TIM_NATIVE_DS2484_DS18B20
+            bool "DS2484 + DS18B20"
+    endchoice
+
+    config IEEE1451_TIM_SCRIPT_CACHE
+        bool "Cache SCRIPT_READ in RAM at boot"
+        default y
+        depends on !IEEE1451_TIM_DUMMY_MODE
+        help
+            Copy each channel's SCRIPT_READ into RAM during the boot-time
+            scan, so that a measurement does not re-read and re-parse the
+            End-Users' Application-Specific TEDS over I2C. The TEDS do not
+            change while the TIM is running.
+
+            Scripts that do not fit in the pool stay uncached and are read
+            from the EEPROM on every measurement.
+
+    config IEEE1451_TIM_SCRIPT_CACHE_BYTES
+        int "SCRIPT_READ cache pool size (bytes)"
+        default 2048
+        range 64 16384
+        depends on IEEE1451_TIM_SCRIPT_CACHE
+        help
+            Total pool shared by all channels. Typical scripts are a few
+            tens of bytes. The upper bound per script is 255 bytes.
+
+    config IEEE1451_TIM_RAWDATA_LOG
+        bool "Log raw sensor bytes (RAWDATA)"
+        default n
+        depends on !IEEE1451_TIM_DUMMY_MODE
+        help
+            Log the bytes returned by SCRIPT_READ before they are sent to
+            the NCAP.
+
+    config IEEE1451_TIM_GPIO_LATENCY
+        bool "Latency probe GPIO"
+        default n
+        depends on !IEEE1451_TIM_DUMMY_MODE
+        help
+            Drive a GPIO high while a channel read (mux select + script
+            execution) runs, for logic analyzer / oscilloscope measurement
+            of the TIM-side processing time. Use together with the NCAP
+            latency GPIO. The pin stays low during light sleep.
+
+    config IEEE1451_TIM_GPIO_LATENCY_NUM
+        int "Latency probe GPIO number"
+        default 2
+        depends on IEEE1451_TIM_GPIO_LATENCY
+
+    config IEEE1451_TIM_LED_ENABLE
+        bool "Blink LED after joining the Thread network"
+        default n
+        help
+            Blink a GPIO once the TIM has joined the network, as a visual
+            liveness indicator.
+
+    config IEEE1451_TIM_LED_GPIO
+        int "LED GPIO number"
+        default 15
+        depends on IEEE1451_TIM_LED_ENABLE
+
+endmenu

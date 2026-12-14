@@ -1,0 +1,13 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: SCD41 ch1 = CO2 concentration
+# raw = 16-bit unsigned (the EUASTEDS script has read the first 2 bytes of read_measurement)
+#
+# Conversion: CO2 [mol/mol] = intercept + slope × raw
+#   The raw value is already in ppm, so only a unit conversion: 1 ppm = 1×10⁻⁶ mol/mol
+#   slope = 1e-6 mol/mol/ppm
+
+calibration:
+  intercept: 0.0        # a0 [mol/mol]
+  slope: 0.000001       # a1 = 1×10⁻⁶

@@ -1,0 +1,22 @@
+# NCAP (M5Stack CoreS3 + ESP32-H2 RCP)
+# Applied after ../sdkconfig.defaults
+
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESP32S3_REV_MIN_FULL=0
+CONFIG_ESP32S3_REV_MAX_FULL=199
+
+# IEEE 1451 role
+CONFIG_THREAD_COMM_ROLE_NCAP=y
+
+# OpenThread FTD: forms the network and becomes the Leader
+CONFIG_OPENTHREAD_FTD=y
+CONFIG_OPENTHREAD_MLE_MAX_CHILDREN=20
+
+# esp_openthread_init() with UART RCP needs more than the default 3584B
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# CoreS3 has 16MB flash. The custom partition table uses it for a 3MB app
+# (FTD + M5Unified do not fit the default 1MB factory partition).
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

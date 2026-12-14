@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: MLX90393 ch2 = magnetic flux density, Y axis
+# B[T] = raw * 0.150e-6 (Table 17)
+
+calibration:
+  intercept: 0.0
+  slope: 1.50e-7

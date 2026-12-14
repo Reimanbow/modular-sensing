@@ -1,0 +1,77 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS — VEML7700 illuminance (ch1)
+# Section 6.5, Table 19
+# TEDS access code: 0x03
+#
+# Sensor: VEML7700 (Vishay)
+# Datasheet: veml7700.pdf (Rev. 1.8, 28-Nov-2024)
+# Settings: GAIN=x1, IT=100ms, Continuous mode
+
+cal_key: 1  # CAL_SUPPLIED: the TIM returns 16-bit raw data; the NCAP converts with lux = count * 0.0672
+
+chan_type: 0  # Sensor
+
+# Physical unit: lux [lx] = cd · sr · m⁻²
+physical_units:
+  unit_type: 0       # PUI_SI_UNITS
+  radians: 0
+  steradians: 1      # sr^1 (encoded = 1*2+128 = 130)
+  meters: -2         # m^-2 (encoded = -2*2+128 = 124)
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 1        # cd^1 (encoded = 1*2+128 = 130)
+  units_ext: 0
+
+# LowLimit (Type 13) - REQUIRED(Fatal) - Float32 [lx]
+#   Practical minimum at GAIN=x1, IT=100ms: about 0.07 lx (1 count × 0.0672)
+low_limit: 0.0
+
+# HiLimit (Type 14) - REQUIRED(Fatal) - Float32 [lx]
+#   GAIN=x1, IT=100ms: 65535 × 0.0672 ≈ 4403 lx
+hi_limit: 4403.0
+
+# OError (Type 15) - REQUIRED(Non-fatal) - Float32 [lx]
+#   Dark offset: typically 3 counts (datasheet) ≈ 0.2 lx
+#   Set conservatively, since the actual error depends on gain and illuminance
+o_error: 10.0
+
+self_test: 0
+m_range: null
+
+# Sample: 16-bit unsigned integer (LSB first)
+sample:
+  dat_model: 1   # N-octet unsigned integer
+  mod_lenth: 2   # 2 bytes (16 bits)
+  sig_bits: 16
+
+data_set: null
+
+# Timing: Continuous mode, IT=100ms
+# After init the value is updated continuously (every 100 ms), so read can run at once
+update_t:  0.100   # Max wait for the latest data = IT = 100 ms
+w_setup_t: null
+r_setup_t: 0.100
+s_period:  0.110
+warm_up_t: 0.110   # First measurement done after power-on: IT + margin
+r_delay_t: 0.005   # Only the register pointer write + read overhead
+test_time: null
+
+time_src: null
+in_prop_dl: null
+out_prop_d: null
+ts_error: null
+
+sampling:
+  samp_mode: 16   # bit4 = Immediate operation (NCAP-driven)
+  s_default: null
+
+data_xmit: null
+buffered: null
+end_of_set: null
+edge_rpt: null
+act_halt: null
+directon: null
+d_angles: null
+es_option: null

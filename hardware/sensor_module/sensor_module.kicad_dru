@@ -1,0 +1,13 @@
+(version 1)
+
+# 小型SMDパッドのGNDサーマルは、ゾーンへのスポークが1本でも可とする
+# （該当パッドは配線＋ビアでもGNDへ接続済み。2026-10-23）
+(rule "GND thermal single spoke"
+	(constraint min_resolved_spokes 1))
+
+# 細ピッチLGA（U9、2026-11-01からLSM6DSV16X。ISM330DHCXと同じLGA-14L）のフットプリント形状上、同一部品内のパッド同士は0.15 mmしか取れない。
+# 部品内パッド同士に限り0.12 mmを許可（配線・ビアとパッドの間は0.2 mmのまま）
+# 2026-10-31 再アノテーションでISM330DHCXがU6→U9になったため修正。LPS22HH（旧U24）はパネルから外したので削除
+(rule "fine pitch pad to pad in same footprint"
+	(constraint clearance (min 0.12mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U9') && B.memberOfFootprint('U9')"))

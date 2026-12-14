@@ -1,0 +1,15 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+.venv/
+.vscode/
+__pycache__/
+sdkconfig.defaults.local
+
+# KiCad
+*-backups/
+*.bak
+*.kicad_prl
+fp-info-cache
+*.lck

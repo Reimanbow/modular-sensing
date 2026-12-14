@@ -1,0 +1,13 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: TMP36 + ADS1115 ch1 = temperature
+# raw = ADS1115 conversion result (signed 16-bit, PGA ±4.096 V → 1 LSB = 125 µV)
+# TMP36: Vout = 0.5 V + 10 mV/°C × T[°C]
+#   T[°C] = (raw × 0.000125 − 0.5) / 0.01 = 0.0125 × raw − 50
+#   T[K]  = 0.0125 × raw + 223.15
+# Example: raw=6000 → 750 mV → 25.0 °C → 298.15 K
+
+calibration:
+  intercept: 223.15
+  slope: 0.0125

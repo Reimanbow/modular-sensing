@@ -1,0 +1,15 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: MCP9808 ch1 = temperature
+# raw = 12-bit unsigned (bit11-0, 0.0625°C/LSB, positive temperatures only)
+#
+# Conversion: T[K] = intercept + slope × raw
+#   slope  = 0.0625  (1/16 °C/LSB, used directly as a K difference)
+#   intercept = 273.15  (0°C → K)
+#
+# Example: raw=400 → T = 273.15 + 400×0.0625 = 273.15 + 25.0 = 298.15K (+25°C)
+
+calibration:
+  intercept: 273.15   # a0 [K] = 0°C + 273.15
+  slope: 0.0625       # a1 = 1/16 (°C/LSB and K/LSB are equal)

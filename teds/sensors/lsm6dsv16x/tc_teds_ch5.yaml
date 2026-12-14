@@ -1,0 +1,63 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS — LSM6DSV16X Gyro Y (ch5)
+# Section 6.5, Table 19  /  TEDS access code: 0x03
+#
+# Sensor: LSM6DSV16X  FS=±250dps, ODR=120Hz
+# Same settings as ch4
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 1
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: -1
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+low_limit: -4.363
+hi_limit:   4.363
+
+o_error: 0.018
+
+self_test: 0
+m_range: null
+
+sample:
+  dat_model: 0
+  mod_lenth: 2
+  sig_bits: 16
+
+data_set: null
+
+update_t:  0.00834
+w_setup_t: null
+r_setup_t: 0.00834
+s_period:  0.00834
+warm_up_t: 0.060
+r_delay_t: 0.000
+test_time: null
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

@@ -1,0 +1,78 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: MAX30102 (Maxim Integrated) ch1 = photocurrent of reflected RED LED light
+# Datasheet: MAX30102.pdf (Rev 1, 10/18)
+#
+# The photodiode current is measured by an 18-bit ΣΔ ADC. Datasheet Table 5 gives
+# the ADC LSB in picoamperes, so the value reaches an SI unit (A).
+# Heart rate and SpO2 are not computed by this IC (it has no registers for them);
+# they belong to separate algorithms distributed by Maxim. This channel stops at
+# the primary output, the photocurrent.
+
+cal_key: 1
+
+chan_type: 0
+
+# Physical unit: A (photocurrent)
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 1    # photocurrent: A
+  kelvins: 0
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# Table 5 (SPO2_ADC_RGE=01): full scale 4096nA
+low_limit: 0.0
+hi_limit: 4.096e-6
+
+# Dark current (LED_DCC) up to 128 counts × 15.625pA
+o_error: 2.0e-9
+
+self_test: 0
+m_range: null
+
+# FIFO_DATA 3 bytes/channel, left-justified 18 bits (Table 1)
+# LED_PW=11 gives 18-bit ADC resolution (Table 7)
+sample:
+  dat_model: 1   # unsigned integer
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 18
+
+data_set: null
+
+# SPO2_SR=000 → 50 samples/s (Table 6)
+update_t:  0.02
+w_setup_t: null
+r_setup_t: 0.001
+s_period:  0.02
+# Whole init script (10 + 700 ms)
+warm_up_t: 0.71
+# READ script has no WAIT/POLL; same convention as other sensors without a conversion wait.
+r_delay_t: 0.000
+test_time: null
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

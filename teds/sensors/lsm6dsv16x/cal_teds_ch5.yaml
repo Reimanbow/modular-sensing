@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: LSM6DSV16X ch5 = Gyro Y
+# FS=±250dps, sensitivity=8.75 mdps/LSB → 0.0001527 rad/s/LSB
+
+calibration:
+  intercept: 0.0
+  slope: 0.0001527

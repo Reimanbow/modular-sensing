@@ -1,0 +1,17 @@
+INIT:
+    WAIT 0xfa
+    END none
+
+OPERATE:
+    END none
+
+IDLE:
+    END none
+
+READ:
+    WRITE_READ r0, 0x5a, 0x07, 0x3
+    VERIFY r0, crc, 0x2, 0x1, 0x18, 0x8, 0x7, 0x0, 0x0
+    BSWAP r0, 0x2
+    LOAD r1, 0x7fff
+    AND r0, r1
+    END r0

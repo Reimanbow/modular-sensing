@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: INA260 ch3 = power
+# value = raw * 10.0e-3
+
+calibration:
+  intercept: 0.0
+  slope: 10.0e-3

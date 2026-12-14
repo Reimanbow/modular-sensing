@@ -1,0 +1,39 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ncap, tim, writer]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build ${{ matrix.project }}
+        shell: bash
+        working-directory: ${{ matrix.project }}
+        run: |
+          git config --global --add safe.directory '*'
+          . "$IDF_PATH/export.sh"
+          idf.py build
+
+  teds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - run: pip install pyyaml
+      - name: Build every EEPROM image
+        run: |
+          for dir in teds/sensors/*/; do
+            python teds/build.py "$(basename "$dir")"
+          done

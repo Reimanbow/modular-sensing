@@ -1,0 +1,77 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS — VEML7700 WHITE (ch2)
+# Section 6.5, Table 19
+# TEDS access code: 0x03
+#
+# Sensor: VEML7700 (Vishay)
+# Datasheet: veml7700.pdf (Rev. 1.8, 28-Nov-2024)
+#
+# WHITE (register 0x05) is a photodiode + integrating ADC path independent of
+# ALS (register 0x04) (see block diagram Fig. 1; a wideband channel whose IR-cut
+# characteristics differ from ALS). ALS and WHITE run in parallel, so no mode switch is needed.
+#
+# However, the datasheet gives no lx/count value for WHITE alone (only ALS:
+# 0.0672 lx/count [GAIN=x1, IT=100ms]). With no conversion to a physical value in the
+# primary datasheet, the channel uses identity conversion (raw value as is).
+
+cal_key: 1  # CAL_SUPPLIED: the TIM returns 16-bit raw data; the NCAP applies identity conversion only
+
+chan_type: 0  # Sensor
+
+# Physical unit: conversion not specified, so dimensionless / UNKNOWN (all exponents 0).
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# LowLimit / HiLimit (Type 13/14) - raw count range
+low_limit: 0.0
+hi_limit: 65535.0
+
+# OError (Type 15)
+o_error: 5.0
+
+self_test: 0
+m_range: null
+
+# Sample: 16-bit unsigned integer (LSB first)
+sample:
+  dat_model: 1
+  mod_lenth: 2
+  sig_bits: 16
+
+data_set: null
+
+# Timing: shares the ALS config (GAIN=x1, IT=100ms)
+update_t:  0.100
+w_setup_t: null
+r_setup_t: 0.100
+s_period:  0.110
+warm_up_t: 0.110
+r_delay_t: 0.005
+test_time: null
+
+time_src: null
+in_prop_dl: null
+out_prop_d: null
+ts_error: null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered: null
+end_of_set: null
+edge_rpt: null
+act_halt: null
+directon: null
+d_angles: null
+es_option: null

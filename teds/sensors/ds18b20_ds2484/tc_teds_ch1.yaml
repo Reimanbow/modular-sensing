@@ -1,0 +1,67 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: DS18B20 + DS2484 ch1 = temperature
+# The DS18B20 is a 1-Wire device, so it is read through the DS2484 I2C-1-Wire bridge (0x18).
+# Conversion in the Calibration TEDS: T[K] = 273.15 + 0.0625 × raw (raw is signed 16-bit)
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1    # K^1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# DS18B20 measurement range: −55 to 125 °C
+low_limit: 218.15
+hi_limit:  398.15
+
+# Accuracy: ±0.5 °C from −10 to 85 °C
+o_error: 0.5
+
+self_test: 0
+m_range: null
+
+sample:
+  dat_model: 0   # signed integer (sign-extended by sig_bits)
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 16
+
+data_set: null
+
+# 12-bit conversion max 750 ms. READ waits for completion with POLL (within about 0.76 s including 1-Wire traffic)
+update_t:  0.750
+w_setup_t: null
+r_setup_t: 0.760
+s_period:  0.760
+warm_up_t: 0.001
+r_delay_t: 0.760
+test_time: null
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

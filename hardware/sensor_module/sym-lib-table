@@ -1,0 +1,6 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "WTIM_Sensors") (type "KiCad") (uri "${KIPRJMOD}/lib/wtim_sensors.kicad_sym") (options "") (descr ""))
+	(lib (name "bh1750") (type "KiCad") (uri "${KIPRJMOD}/lib/bh1750.kicad_sym") (options "") (descr ""))
+	(lib (name "as5600") (type "KiCad") (uri "${KIPRJMOD}/lib/as5600.kicad_sym") (options "") (descr ""))
+)

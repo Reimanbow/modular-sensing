@@ -1,0 +1,13 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: SCD41 ch2 = temperature
+# raw = 16-bit unsigned (T_word)
+#
+# Conversion: T [K] = intercept + slope × raw
+#   Datasheet Section 3.5.2: T[°C] = -45 + 175 × word[1] / 2^16
+#   → T[K] = (-45 + 273.15) + (175 / 65536) × raw = 228.15 + 0.002670288 × raw
+
+calibration:
+  intercept: 228.15         # a0 [K] = -45°C + 273.15
+  slope: 0.002670288        # a1 = 175 / 65536

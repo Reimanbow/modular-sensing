@@ -1,0 +1,70 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: SCD41 ch1 = CO2 concentration
+# Physical unit: mol/mol (SI dimensionless ratio)
+# The raw ppm value is converted to mol/mol by the Calibration TEDS (slope=1e-6)
+
+cal_key: 1       # CAL_SUPPLIED: the NCAP applies the conversion
+
+chan_type: 0     # Sensor
+
+# CO2 concentration: dimensionless (mol/mol) → all SI unit exponents 0
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# 0 mol/mol – 0.040 mol/mol (= 0–40000 ppm, full sensor output range)
+low_limit: 0.0
+hi_limit:  0.040
+
+# SCD41 accuracy: ±(40ppm + 5% of reading). Worst case at 5000ppm: 290ppm = 2.9e-4 mol/mol
+o_error: 0.000290
+
+self_test: 1     # has a perform_self_test command (0x3639)
+
+m_range: null
+
+sample:
+  dat_model: 1   # N-octet unsigned integer (CO2 read directly in ppm, unsigned)
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 16
+
+data_set: null
+
+# Single shot (max 5000 ms) + read_measurement (1 ms)
+update_t:  5.001    # Max time from the Read command until Available [s]
+w_setup_t: null
+r_setup_t: 5.000    # measure_single_shot max execution time [s] (Table 28)
+s_period:  5.000    # Shortest sampling period [s] (limited by the single-shot time)
+warm_up_t: 1.000    # Wait after power-on [s] (Table 7: power-up time 1000 ms max)
+r_delay_t: 0.000025 # From the Read command to the start of Transmit [s] (I2C transfer time)
+test_time: 5.500    # perform_self_test: max 5500 ms (Table 25)
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16  # bit4 = Immediate operation
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

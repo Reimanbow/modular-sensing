@@ -1,0 +1,70 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: MLX90614 ch2 = TA (ambient / sensor die temperature)
+# Physical unit: K (kelvin)
+# Conversion: T[K] = raw × 0.02  (Calibration TEDS intercept=0, slope=0.02)
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1    # K^1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# Ambient temperature range: -40°C to +125°C (Section 1, Section 4.1.8.1)
+# factory calibrated for full automotive range -40...+125°C
+# 0x2DE4 = 11748d → 11748 × 0.02 = 234.96K ≈ -38.2°C (linearization lower limit)
+# 0x4DC4 = 19908d → 19908 × 0.02 = 398.16K = +125.01°C (linearization upper limit)
+low_limit: 233.15   # -40°C
+hi_limit:  398.15   # +125°C
+
+# Accuracy: ±0.5°C (0°C to 50°C) (Section 1)
+o_error: 0.5
+
+self_test: 1
+
+m_range: null
+
+sample:
+  dat_model: 1   # unsigned integer (bit14-0 after removing the error flag)
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 15   # bit14-0 valid (the MSbit is the error flag, cleared with AND)
+
+data_set: null
+
+update_t:  0.250
+w_setup_t: null
+r_setup_t: 0.000
+s_period:  0.250
+warm_up_t: 0.250   # 250 ms typ after POR (Table 5)
+r_delay_t: 0.000025
+test_time: 0.250
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

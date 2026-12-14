@@ -1,0 +1,11 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: SHT30-DIS ch1 = temperature
+# Conversion common to the SHT3x series (same as SHT31/SHT35).
+#
+# T[K] = 228.15 + (175/65535) × ST
+
+calibration:
+  intercept: 228.15
+  slope: 0.002670328    # 175 / 65535

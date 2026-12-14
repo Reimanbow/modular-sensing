@@ -1,0 +1,67 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: SHT30-DIS ch1 = temperature
+# Datasheet: Datasheet_SHT3x_DIS.pdf Version 7, December 2022
+#
+# Difference from SHT31: only o_error (±2.0°C max vs ±1.5°C for SHT31)
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+low_limit: 233.15    # -40°C (Table 2)
+hi_limit:  398.15    # +125°C (Table 2)
+
+# SHT30 max temperature error: ±2.0°C = ±2.0K (datasheet Figure 8)
+o_error: 2.0
+
+self_test: 1
+
+m_range: null
+
+sample:
+  dat_model: 1
+  mod_lenth: 2
+  sig_bits: 16
+
+data_set: null
+
+update_t:  0.015
+w_setup_t: null
+r_setup_t: 0.015
+s_period:  0.020
+warm_up_t: 0.001
+r_delay_t: 0.020
+test_time: 5.0
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

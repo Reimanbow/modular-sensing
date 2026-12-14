@@ -1,0 +1,27 @@
+# TIM (ESP32-H2, Thread Sleepy End Device)
+# Applied after ../sdkconfig.defaults
+
+CONFIG_IDF_TARGET="esp32h2"
+
+# IEEE 1451 role
+CONFIG_THREAD_COMM_ROLE_TIM=y
+
+# OpenThread MTD: joins as a Child, never becomes a router
+# CONFIG_OPENTHREAD_FTD is not set
+CONFIG_OPENTHREAD_MTD=y
+CONFIG_OPENTHREAD_DNS64_CLIENT=n
+
+# Sleepy End Device with data polling (same as ESP-IDF ot_sleepy_device/light_sleep).
+# The radio is off while idle; the TIM polls its parent every
+# CONFIG_THREAD_COMM_POLL_PERIOD_MS for pending frames.
+# CONFIG_OPENTHREAD_CSL_ENABLE is not set
+# CONFIG_OPENTHREAD_RX_ON_WHEN_IDLE is not set
+CONFIG_THREAD_COMM_POLL_PERIOD_MS=1000
+
+# Automatic light sleep while all tasks are idle (configured in app_main)
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_IEEE802154_SLEEP_ENABLE=y
+
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

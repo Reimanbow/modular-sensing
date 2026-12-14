@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Sensor Replacement Without Firmware Changes Using Self-Describing Sensor Modules"
+authors:
+  - family-names: Yamazaki
+    given-names: Reima
+    affiliation: "Tokyo Denki University"
+    orcid: "https://orcid.org/0009-0001-4942-2058"
+repository-code: "https://github.com/Reimanbow/modular-sensing"
+license: Apache-2.0
+keywords:
+  - IEEE 1451
+  - TEDS
+  - plug-and-play
+  - sensor module
+  - Thread
+  - ESP32

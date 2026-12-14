@@ -1,0 +1,45 @@
+menu "IEEE 1451.0 core"
+
+    config IEEE1451_MAX_TRANSDUCER_CHANNELS
+        int "Maximum number of TransducerChannels per TIM"
+        default 8
+        range 1 255
+        help
+            Maximum number of TransducerChannels that a single TIM can have.
+            Sizes the per-channel status and state arrays of the TIM.
+            The default matches the 8 ports of a TCA9548A I2C multiplexer.
+
+    config IEEE1451_MAX_COMM_MODULES
+        int "Maximum number of communication modules"
+        default 4
+        range 1 255
+        help
+            Maximum number of communication modules (Thread, Wi-Fi, BLE, ...)
+            that can be registered at once on a TIM or an NCAP.
+
+    config IEEE1451_MAX_DESTINATIONS
+        int "Maximum number of TIM destinations per NCAP"
+        default 32
+        range 1 1024
+        help
+            Maximum number of TIMs that a single NCAP can address.
+
+    config IEEE1451_MAX_ARGS
+        int "Maximum number of Arguments per ArgumentArray"
+        default 32
+        range 1 255
+        help
+            Sizes the static Argument buffers used for encoding and
+            decoding command and reply messages.
+
+    config IEEE1451_MAX_TEDS_SIZE
+        int "Maximum TEDS size in bytes"
+        default 1024
+        range 64 65535
+
+    config IEEE1451_MAX_PAYLOAD_SIZE
+        int "Maximum message payload size in bytes"
+        default 512
+        range 64 65535
+
+endmenu

@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: VEML6075 ch2 = UVB
+# UVB[W/m^2] = raw / 2.1 uW/cm^2 = raw * 0.004762
+
+calibration:
+  intercept: 0.0
+  slope: 0.004762

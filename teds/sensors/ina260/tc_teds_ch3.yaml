@@ -1,0 +1,65 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: INA260 (Texas Instruments) ch3 = power
+# Power register (03h): unsigned, 10 mW/LSB (|current| * bus voltage).
+
+cal_key: 1
+chan_type: 0
+
+# Physical unit: W = kg m^2 s^-3
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 2
+  kilograms: 1
+  seconds: -3
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+low_limit: 0.0
+hi_limit:  419.43
+# The datasheet gives no worst-case uncertainty for this output; NaN (IEEE 1451.0 4.7.1).
+# Not used by the current NCAP.
+o_error: .nan
+
+self_test: 0
+m_range: null
+
+sample:
+  dat_model: 1   # N-octet unsigned integer
+  mod_lenth: 2
+  sig_bits: 16
+
+data_set: null
+
+update_t:  0.003
+w_setup_t: null
+r_setup_t: 0.000
+s_period:  0.003
+warm_up_t: 0.003
+r_delay_t: 0.000
+test_time: null
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

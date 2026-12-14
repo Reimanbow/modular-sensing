@@ -1,0 +1,25 @@
+menu "Sensor module writer"
+
+    config WRITER_I2C_SDA_PIN
+        int "SDA GPIO number"
+        default 21 if IDF_TARGET_ESP32
+        default 8
+
+    config WRITER_I2C_SCL_PIN
+        int "SCL GPIO number"
+        default 22 if IDF_TARGET_ESP32
+        default 9
+
+    config WRITER_I2C_FREQ_HZ
+        int "I2C clock frequency (Hz)"
+        default 100000
+        range 10000 400000
+
+    config WRITER_I2C_INTERNAL_PULLUP
+        bool "Enable internal pull-ups"
+        default y
+        help
+            The internal pull-ups are weak. Use external pull-ups (e.g. 4.7 kOhm)
+            for long wires or higher clock rates.
+
+endmenu

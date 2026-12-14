@@ -1,0 +1,19 @@
+# Copy this file to sdkconfig.defaults.local and set your own values.
+# sdkconfig.defaults.local is ignored by git and overrides sdkconfig.defaults
+# for both NCAP and TIM, so the two always use the same network.
+#
+# The values in sdkconfig.defaults are public; anyone can join that network.
+#
+# These defaults are applied only when sdkconfig is created. After editing,
+# delete ncap/sdkconfig and tim/sdkconfig, rebuild, and erase the flash
+# (the old dataset stays in NVS):
+#     python tools/dev.py <ncap|tim> erase [-p PORT]
+
+CONFIG_OPENTHREAD_NETWORK_NAME="IEEE1451"
+CONFIG_OPENTHREAD_NETWORK_CHANNEL=15
+CONFIG_OPENTHREAD_NETWORK_PANID=0x1451
+# 16 hex digits
+CONFIG_OPENTHREAD_NETWORK_EXTPANID="0000000000000000"
+# 32 hex digits each
+CONFIG_OPENTHREAD_NETWORK_MASTERKEY="00000000000000000000000000000000"
+CONFIG_OPENTHREAD_NETWORK_PSKC="00000000000000000000000000000000"

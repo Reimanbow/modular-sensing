@@ -1,0 +1,11 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: BH1750FVI ch1 = illuminance
+# raw = 16-bit raw value (H-Resolution Mode)
+#
+# Datasheet conversion (Section 4): lux = raw / 1.2
+
+calibration:
+  intercept: 0.0             # a0 [lx]
+  slope: 0.8333333           # a1 = 1 / 1.2

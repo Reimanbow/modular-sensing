@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: LPS33HW ch2 = temperature
+# T[K] = 273.15 + raw / 100 (100 LSB/degC)
+
+calibration:
+  intercept: 273.15
+  slope: 0.01

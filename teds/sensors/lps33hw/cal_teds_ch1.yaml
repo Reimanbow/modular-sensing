@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: LPS33HW ch1 = pressure
+# P[Pa] = raw * 100 / 4096 (4096 LSB/hPa, 1 hPa = 100 Pa)
+
+calibration:
+  intercept: 0.0
+  slope: 0.024414    # 100 / 4096

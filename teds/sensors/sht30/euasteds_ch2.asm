@@ -1,0 +1,20 @@
+# SHT30 relative humidity; same acquisition as channel 1.
+INIT:
+    WRITE 0x44, 0x30, 0xa2
+    WAIT 0x2
+    END none
+
+OPERATE:
+    END none
+
+IDLE:
+    END none
+
+READ:
+    WRITE 0x44, 0x24, 0x00
+    WAIT 0xf
+    READ r0, 0x44, 0x6
+    VERIFY r0, crc, 0x2, 0x1, 0x0, 0x8, 0x31, 0xff, 0x0
+    LOAD r1, 0xffff
+    AND r0, r1
+    END r0

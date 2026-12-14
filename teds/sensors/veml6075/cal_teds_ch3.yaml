@@ -1,0 +1,9 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05
+#
+# Sensor: VEML6075 ch3 = UVCOMP1
+# Identity: no conversion is given in the datasheet.
+
+calibration:
+  intercept: 0.0
+  slope: 1.0

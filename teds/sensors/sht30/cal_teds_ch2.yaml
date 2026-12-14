@@ -1,0 +1,11 @@
+# IEEE 1451.0-2024 Calibration TEDS (Section 6.6)
+# TEDS access code: 0x05 (5)
+#
+# Sensor: SHT30-DIS ch2 = humidity
+# Conversion common to the SHT3x series (same as SHT31/SHT35).
+#
+# RH[ratio] = (1/65535) × SRH
+
+calibration:
+  intercept: 0.0
+  slope: 0.00001525902    # 1 / 65535

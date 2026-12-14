@@ -1,0 +1,72 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: MLX90614 ch1 = TOBJ1 (object temperature)
+# Physical unit: K (kelvin)
+# Conversion: T[K] = raw × 0.02  (Calibration TEDS intercept=0, slope=0.02)
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1    # K^1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# Object temperature range: -70°C to +380°C (Section 1 / Section 4.1.8.2)
+# 0x27AD = 10157d → 10157 × 0.02 = 203.14K ≈ -70°C
+# 0x7FFF = 32767d → 32767 × 0.02 = 655.34K (maximum, no error flag)
+# Practical upper limit is +380°C = 653.15K
+low_limit: 203.15   # -70°C
+hi_limit:  653.15   # +380°C
+
+# Accuracy: ±0.5°C (0°C to 50°C) / ±1°C (max, -40°C to 125°C)
+o_error: 0.5
+
+self_test: 1
+
+m_range: null
+
+sample:
+  dat_model: 1   # unsigned integer (bit14-0 after removing the error flag)
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 15   # bit14-0 valid (the MSbit is the error flag, cleared with AND)
+
+data_set: null
+
+# Conversion time: values valid 250 ms typ after POR (Table 5)
+# Continuous measurement runs automatically in the on-chip DSP (Section 4.1.8.3)
+update_t:  0.250
+w_setup_t: null
+r_setup_t: 0.000
+s_period:  0.250
+warm_up_t: 0.250   # 250 ms typ after POR (Table 5)
+r_delay_t: 0.000025
+test_time: 0.250
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

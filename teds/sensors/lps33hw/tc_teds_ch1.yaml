@@ -1,0 +1,67 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: LPS33HW (STMicroelectronics) ch1 = pressure
+# Datasheet: LPS33HW (DocID030665)
+#
+# Raw: 24-bit two's complement, 4096 LSB/hPa (P[hPa] = raw / 4096).
+# Operating range 260-1260 hPa, absolute accuracy +/-1 hPa (Table 3).
+# Continuous mode at ODR 1 Hz, so a new value is available every second.
+
+cal_key: 1
+chan_type: 0
+
+# Physical unit: Pa = kg m^-1 s^-2
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: -1
+  kilograms: 1
+  seconds: -2
+  amperes: 0
+  kelvins: 0
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+low_limit: 26000.0
+hi_limit:  126000.0
+o_error: 100.0
+
+self_test: 1
+m_range: null
+
+sample:
+  dat_model: 0   # N-octet signed integer (2's complement)
+  mod_lenth: 3
+  sig_bits: 24
+
+data_set: null
+
+update_t:  1.0
+w_setup_t: null
+r_setup_t: 0.000
+s_period:  1.0
+warm_up_t: 1.0
+r_delay_t: 0.000
+test_time: null
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

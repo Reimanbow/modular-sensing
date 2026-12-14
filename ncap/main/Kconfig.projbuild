@@ -1,0 +1,47 @@
+menu "NCAP application"
+
+    config IEEE1451_NCAP_DISPLAY
+        bool "Show NCAP status on the CoreS3 LCD"
+        default y
+        help
+            Show the Thread role, tracked TIMs and recent events on the
+            CoreS3 LCD (M5Unified). Sensor values are not shown.
+            Disable for latency measurements: redrawing uses NCAP CPU time.
+
+    config IEEE1451_NCAP_AUTO_POLL
+        bool "Automatically discover, configure, and poll TIMs"
+        default y
+        help
+            Enable the application policy that automatically reads TEDS,
+            transitions discovered TIMs to Operating, starts one polling task
+            per TIM, decodes measurements, and prints values.
+
+            Disable this to run only the NCAP IEEE 1451.0 service and receive
+            loop. Applications can then provide their own TIM policy.
+
+    config IEEE1451_NCAP_MAX_TIM_SLOTS
+        int "Maximum number of concurrently tracked TIMs"
+        default 32
+        depends on IEEE1451_NCAP_AUTO_POLL
+        help
+            Size of the fixed-size poll-slot table (ncap_poll.cpp). Each
+            announced TIM occupies one slot for the lifetime of its polling
+            task. A TIM announced beyond this limit will not be tracked.
+
+    config IEEE1451_NCAP_LATENCY_GPIO
+        bool "NCAP latency probe GPIO (fn=1 round-trip)"
+        default n
+        depends on IEEE1451_NCAP_AUTO_POLL
+        help
+            Toggle a GPIO HIGH immediately before sending a fn=1 request
+            and LOW immediately after the response is received, for
+            oscilloscope-based latency measurement.
+
+    config IEEE1451_NCAP_LATENCY_GPIO_NUM
+        int "Latency probe GPIO number"
+        default 1
+        depends on IEEE1451_NCAP_LATENCY_GPIO
+        help
+            GPIO number to toggle. Default (1) is CoreS3's Grove Port A.
+
+endmenu

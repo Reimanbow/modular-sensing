@@ -1,0 +1,50 @@
+menu "Thread communication module"
+
+    choice THREAD_COMM_ROLE
+        prompt "IEEE 1451 role"
+        default THREAD_COMM_ROLE_TIM
+        help
+            Selects which side of destination discovery this node handles
+            and the logical type reported by Comm::describe().
+
+        config THREAD_COMM_ROLE_TIM
+            bool "TIM"
+            help
+                Answers discovery requests from the NCAP.
+
+        config THREAD_COMM_ROLE_NCAP
+            bool "NCAP"
+            help
+                Sends discovery requests and registers responding TIMs.
+    endchoice
+
+    config THREAD_COMM_UDP_PORT
+        int "UDP port for IEEE 1451.0 messages"
+        default 1451
+        range 1024 65535
+
+    config THREAD_COMM_POLL_PERIOD_MS
+        int "SED poll period (ms)"
+        default 1000
+        depends on OPENTHREAD_MTD
+        help
+            Poll period passed to otLinkSetPollPeriod() after joining the
+            Thread network. Setting mRxOnWhenIdle alone (via
+            otThreadSetLinkMode) is not enough for the device to actually
+            sleep between polls; this value controls how often it wakes to
+            poll its parent. Trade-off: shorter = lower latency / more
+            power, longer = higher latency / less power.
+            Ignored when OPENTHREAD_RX_ON_WHEN_IDLE is enabled.
+
+    config THREAD_COMM_CSL_PERIOD_US
+        int "CSL period (us)"
+        default 1000000
+        depends on OPENTHREAD_MTD && OPENTHREAD_CSL_ENABLE
+        help
+            CSL period passed to otLinkSetCslPeriod() after joining the
+            Thread network. Must be a multiple of 160us (10 symbols at the
+            802.15.4 O-QPSK PHY's 16us/symbol). Only takes effect if the
+            parent (and its RCP firmware) is also built with
+            CONFIG_OPENTHREAD_CSL_ENABLE=y.
+
+endmenu

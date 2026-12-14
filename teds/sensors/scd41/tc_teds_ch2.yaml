@@ -1,0 +1,67 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: SCD41 ch2 = temperature
+# Physical unit: K (kelvin)
+# Conversion: T[K] = 228.15 + (175/65536) × raw (datasheet Section 3.5.2)
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1     # K^1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# Operating temperature range: -10°C – 60°C (Table 5)
+low_limit: 263.15   # -10°C + 273.15
+hi_limit:  333.15   # 60°C + 273.15
+
+# Accuracy typ: 0.8°C at 15–35°C, 1.5°C at -10–60°C. Worst case 1.5K
+o_error: 1.5
+
+self_test: 1
+
+m_range: null
+
+sample:
+  dat_model: 1   # unsigned integer (raw 0–65535)
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 16
+
+data_set: null
+
+update_t:  5.001
+w_setup_t: null
+r_setup_t: 5.000
+s_period:  5.000
+warm_up_t: 1.000
+r_delay_t: 0.000025
+test_time: 5.500
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

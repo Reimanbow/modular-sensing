@@ -1,0 +1,80 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS — BMP388 temperature (ch1)
+# Section 6.5, Table 19
+# TEDS access code: 0x03
+#
+# Sensor: BMP388 (Bosch Sensortec)
+# Datasheet: bst-bmp388-ds001.pdf
+# Measurement mode: Forced mode, OSR x4(pressure)/x1(temperature), IIR off
+#
+# ch1 = temperature
+#   READ reads the temperature data registers 0x07-0x09 (temp_xlsb, temp_lsb, temp_msb), byte-swaps them and returns R0
+#   Conversion to a physical value needs per-device NVM coefficients and a polynomial, which a linear Calibration TEDS cannot express, so there is none
+
+cal_key: 1  # CAL_SUPPLIED: the TIM returns 24-bit raw data; conversion to a physical value is not provided
+
+chan_type: 0  # Sensor
+
+# Physical unit: kelvin [K]
+physical_units:
+  unit_type: 0      # PUI_SI_UNITS
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1        # K^1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# LowLimit (Type 13) - REQUIRED(Fatal) - Float32 [K]
+#   -40°C = 233.15 K (datasheet: operating range -40 to +85°C)
+low_limit: 233.15
+
+# HiLimit (Type 14) - REQUIRED(Fatal) - Float32 [K]
+#   +85°C = 358.15 K
+hi_limit: 358.15
+
+# OError (Type 15) - REQUIRED(Non-fatal) - Float32 [K]
+#   typical ±0.5°C (datasheet Table 1: relative accuracy ±0.5°C)
+o_error: 0.5
+
+self_test: 0  # BMP388 has no built-in self-test
+m_range: null
+
+# Sample: 24-bit unsigned integer
+sample:
+  dat_model: 1   # N-octet unsigned integer
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register (lower 24 bits valid)
+  sig_bits: 24
+
+data_set: null
+
+# Timing: Forced mode OSR x4/x1, IIR off
+# max measurement time: 12.48ms (datasheet Table 4)
+update_t: 0.013
+w_setup_t: null
+r_setup_t: 0.013
+s_period: 0.020
+warm_up_t: 0.002   # startup time max 2ms (datasheet Table 1)
+r_delay_t: 0.020
+test_time: null
+
+time_src: null
+in_prop_dl: null
+out_prop_d: null
+ts_error: null
+
+sampling:
+  samp_mode: 16   # bit4 = Immediate operation (NCAP-driven)
+  s_default: null
+
+data_xmit: null
+buffered: null
+end_of_set: null
+edge_rpt: null
+act_halt: null
+directon: null
+d_angles: null
+es_option: null

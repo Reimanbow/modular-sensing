@@ -1,0 +1,23 @@
+# LSM6DSV16X, SA0=low (0x6a, sensor module board: SA0 tied to GND). CTRL1/2: high performance, 120 Hz.
+# CTRL6: gyro +/-250 dps; CTRL8: accelerometer +/-4 g.
+INIT:
+    WRITE 0x6a, 0x12, 0x01
+    WAIT 0xa
+    WRITE 0x6a, 0x12, 0x44
+    WRITE 0x6a, 0x15, 0x01
+    WRITE 0x6a, 0x17, 0x01
+    WRITE 0x6a, 0x10, 0x06
+    WRITE 0x6a, 0x11, 0x06
+    WAIT 0x32
+    END none
+
+OPERATE:
+    END none
+
+IDLE:
+    END none
+
+READ:
+    WRITE_READ buffer, 0x6a, 0x2a, 0x2
+    BSWAP buffer, 0x2
+    END buffer

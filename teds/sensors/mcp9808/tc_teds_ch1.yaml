@@ -1,0 +1,71 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: MCP9808 ch1 = temperature
+# Physical unit: K (kelvin)
+# Conversion: T[K] = intercept + slope × raw
+#   raw = bit11-0 (12-bit unsigned, 0.0625°C/LSB, positive temperatures only)
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1    # K^1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# Guaranteed accuracy range: -20°C to 100°C (max ±0.5°C)
+# low_limit: 0°C = 273.15K (practical lower limit: the SIGN bit is removed, so negative temperatures are not supported)
+# hi_limit: 100°C = 373.15K (upper limit of guaranteed accuracy, Section 1.0)
+low_limit: 273.15
+hi_limit:  373.15
+
+# Accuracy: max ±0.5°C (-20°C to 100°C, Section 1.0)
+o_error: 0.5
+
+self_test: 1
+
+m_range: null
+
+sample:
+  dat_model: 1   # unsigned integer (positive temperatures only)
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 12   # bit11-0 valid (0.0625°C/LSB)
+
+data_set: null
+
+# Conversion time: 250 ms typ at 0.0625°C/bit (Section 1.0)
+update_t:  0.250
+w_setup_t: null
+r_setup_t: 0.250
+s_period:  0.250
+warm_up_t: 0.000   # Continuous conversion starts right after power-on
+r_delay_t: 0.000025
+test_time: 0.250
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null

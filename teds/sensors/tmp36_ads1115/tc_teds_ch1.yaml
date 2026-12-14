@@ -1,0 +1,67 @@
+# IEEE 1451.0-2024 TransducerChannel TEDS
+# Section 6.5, Table 19 / TEDS access code: 0x03
+#
+# Sensor: TMP36 + ADS1115 ch1 = temperature
+# The TMP36 has an analog output, so it is read by an ADS1115 (I2C ADC, 0x48). The UMW TMP36FSZ has the same pinout and characteristics.
+# Conversion in the Calibration TEDS: T[K] = 223.15 + 0.0125 × raw (raw is signed 16-bit)
+
+cal_key: 1
+chan_type: 0
+
+physical_units:
+  unit_type: 0
+  radians: 0
+  steradians: 0
+  meters: 0
+  kilograms: 0
+  seconds: 0
+  amperes: 0
+  kelvins: 1    # K^1
+  moles: 0
+  candelas: 0
+  units_ext: 0
+
+# TMP36 measurement range: −40 to 125 °C
+low_limit: 233.15
+hi_limit:  398.15
+
+# Accuracy: max ±3 °C from −40 to 125 °C (UMW TMP36 datasheet; max ±2 °C at 25 °C)
+o_error: 3.0
+
+self_test: 0
+m_range: null
+
+sample:
+  dat_model: 0   # signed integer (sign-extended by sig_bits)
+  mod_lenth: 8   # END R0 returns one 64-bit big-endian register
+  sig_bits: 16
+
+data_set: null
+
+# ADS1115 conversion time at 128 SPS is about 7.8 ms. TMP36 start-up time max 1 ms
+update_t:  0.008
+w_setup_t: null
+r_setup_t: 0.008
+s_period:  0.008
+warm_up_t: 0.001
+r_delay_t: 0.000
+test_time: null
+
+time_src:   null
+in_prop_dl: null
+out_prop_d: null
+ts_error:   null
+
+sampling:
+  samp_mode: 16
+  s_default: null
+
+data_xmit: null
+buffered:  null
+end_of_set: null
+edge_rpt:  null
+act_halt:  null
+
+directon: null
+d_angles: null
+es_option: null
