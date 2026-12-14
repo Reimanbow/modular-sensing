@@ -2,14 +2,14 @@
 
 English | [日本語](README.ja.md)
 
-> ⚠️ **Note:** The TIM board in `wtim/` (v2.0) has design problems and takes extra effort to use. Building new ones is not recommended. To prepare a TIM, use the v1.0 setup (ESP32-H2-DevKitM-1 + TCA9548A) instead (see [wtim](#wtim)).
+> ⚠️ **Note:** The TIM board design in `wtim/` is v3.0. It addresses known v2.0 issues but has not yet been tested on fabricated hardware. For a confirmed setup, use v1.0 (ESP32-H2-DevKitM-1 + TCA9548A).
 
 KiCad 10 projects for the boards of this system. The hardware designs are licensed under the CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0, see [LICENSE](LICENSE)). The software in this repository is under Apache-2.0.
 
 - `sensor_module/` — sensor modules (a sensor + an AT24C32E EEPROM at 0x50 + a Grove connector), eight kinds on one 100 × 70 mm panel
 - `wtim/` — the WTIM board (ESP32-H2-MINI-1 + TCA9548A + eight Grove ports)
 
-Each directory holds the KiCad project, a PDF of the schematic, and the Gerber files that were sent for fabrication.
+Each directory holds a KiCad project and a schematic PDF. Fabrication files for the v3.0 WTIM board have not yet been generated.
 
 ## sensor_module
 
@@ -30,21 +30,21 @@ Write the EEPROM of a finished module with the writer (`writer/`).
 TIM hardware versions:
 
 - v1.0: a prototype built on a perfboard from an ESP32-H2-DevKitM-1 and a TCA9548A breakout board
-- v2.0: the first fabricated board (this directory). **Defective; building it is not recommended.** The board has no version marking
-- v3: an improved version that fixes the problems of v2.0 (separate branch)
+- v2.0: the first fabricated board. It has known defects and is retained on the main branch
+- v3.0: the revised design in this directory on the `feat/pcb-v3` branch; not yet tested on fabricated hardware
 
 ![TIM v1.0 (DevKitM + TCA9548A on a perfboard)](../docs/img/tim_v1.jpg)
 
 ![TIM v2.0 (WTIM board)](../docs/img/wtim.jpg)
 
-Details of the v2.0 problems and their workarounds are in [wtim/ERRATA.md](wtim/ERRATA.md).
+The photograph above shows v2.0, not the current v3.0 design.
 
 To prepare a new TIM, use one of the following:
 
 - **v1.0: ESP32-H2-DevKitM-1 and a TCA9548A breakout board (recommended)**: a setup confirmed to work. Set the I2C pins in `menuconfig` → TIM application → I2C bus (on the DevKitM, SDA = GPIO8, SCL = GPIO9).
   - Provide the connection from the TCA9548A to the sensor modules (connectors and wiring) yourself. The pinout of the sensor module connector is in [docs/adding_a_sensor.md](../docs/adding_a_sensor.md).
   - The setup confirmed to work was built on a perfboard with only two TCA9548A ports brought out.
-- **v3: the improved board**: a design that fixes the problems of v2.0. It is published on a separate branch but has not yet been tested on real hardware. It will be merged here once it has been confirmed.
+- **v3.0: the revised board**: the design in `wtim/` on this branch. It has not yet been tested on fabricated hardware.
 
 ## Third-party library parts
 

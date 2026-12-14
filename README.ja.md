@@ -61,7 +61,7 @@ NCAP（M5Stack CoreS3 + ESP32-H2 RCP）
 
 - NCAP: M5Stack CoreS3 と M5Stack Module Gateway H2（ESP32-H2、Thread の RCP として使う）
 - TIM: ESP32-H2 と TCA9548A。`hardware/wtim/` の WTIM 基板、または ESP32-H2-DevKitM-1 と市販の TCA9548A ボード
-  - WTIM 基板（v2.0）には設計上の問題があるため、新しく製作することは推奨しません。詳しくは [hardware/README.ja.md](hardware/README.ja.md) を見てください
+  - このブランチの WTIM 基板設計は v3.0 です。製造した実機での動作はまだ確認していません。詳しくは [hardware/README.ja.md](hardware/README.ja.md) を見てください
 - センサモジュール: I2C センサと AT24C32E（アドレス 0x50）。`hardware/sensor_module/` に基板データがあります
 - EEPROM 書き込み用: ESP32 系のボード 1 台。EEPROM への書き込み自体は I2C が使えるマイコンなら何でもできますが、用意しているソフトウェア（`writer/`）は ESP32 系向けだけです
 

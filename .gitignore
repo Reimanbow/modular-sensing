@@ -11,5 +11,6 @@ sdkconfig.defaults.local
 *-backups/
 *.bak
 *.kicad_prl
+temp-freerouting.dsn
 fp-info-cache
 *.lck

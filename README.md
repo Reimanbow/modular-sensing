@@ -61,7 +61,7 @@ Hardware:
 
 - NCAP: M5Stack CoreS3 and M5Stack Module Gateway H2 (ESP32-H2, used as the Thread RCP)
 - TIM: ESP32-H2 and TCA9548A. Either the WTIM board in `hardware/wtim/`, or an ESP32-H2-DevKitM-1 with an off-the-shelf TCA9548A board
-  - The WTIM board (v2.0) has design problems and is not recommended for new builds. See [hardware/README.md](hardware/README.md)
+  - This branch contains the v3.0 WTIM design. It has not yet been tested on fabricated hardware. See [hardware/README.md](hardware/README.md)
 - Sensor module: an I2C sensor and an AT24C32E (address 0x50). Board data is in `hardware/sensor_module/`
 - For writing the EEPROM: one ESP32-series board. Any microcontroller with I2C can write the EEPROM, but the provided software (`writer/`) is for ESP32-series chips only
 
