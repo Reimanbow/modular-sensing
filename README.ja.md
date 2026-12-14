@@ -108,6 +108,8 @@ python3 tools/dev.py <ncap|tim|writer> menuconfig
 python3 tools/dev.py <ncap|tim|writer> erase   [-p PORT]   # flash 全体を消去
 ```
 
+このブランチの TIM は、動作中に UART 経由で更新することもできます（OTA）。[docs/ota.ja.md](docs/ota.ja.md) を見てください。
+
 TIM は Light Sleep に入るので、ESP32-H2 内蔵の USB（`/dev/ttyACM*`）では接続が切れます。DevKitM なら UART 側の USB ポートを使ってください。
 
 ### 4. センサモジュールの書き込み
@@ -171,6 +173,7 @@ TIM ごとに状態を表示します。
 - [docs/sensor_script.ja.md](docs/sensor_script.ja.md) — センサスクリプトの命令
 - [docs/adding_a_sensor.ja.md](docs/adding_a_sensor.ja.md) — 新しいセンサモジュールの作り方
 - [docs/ieee1451_scope.ja.md](docs/ieee1451_scope.ja.md) — 実装している IEEE 1451.0 の範囲
+- [docs/ota.ja.md](docs/ota.ja.md) — UART 経由の TIM の更新（OTA）
 - [hardware/README.ja.md](hardware/README.ja.md) — 基板
 
 ## 関連論文

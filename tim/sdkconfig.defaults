@@ -25,3 +25,10 @@ CONFIG_IEEE802154_SLEEP_ENABLE=y
 
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# UART OTA (components/uart_ota, docs/ota.md). Boots from ota_0 / ota_1 in partitions.csv.
+CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
+# A new image that is not confirmed by the host before a reboot rolls back to the old slot
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# Receive update frames on UART0. The receiver wakes on RX and does not sleep during a session.
+CONFIG_UART_OTA_ENABLE=y

@@ -1,0 +1,44 @@
+menu "UART OTA receiver"
+
+    config UART_OTA_ENABLE
+        bool "Accept firmware updates over the console UART"
+        default n
+        help
+            Run a task that receives a new application image over UART
+            while the normal application is running, writes it to the
+            inactive OTA slot, verifies it, and selects it for the next boot.
+            Requires a partition table with two OTA slots and
+            BOOTLOADER_APP_ROLLBACK_ENABLE. Host tool: tools/uart_ota.py
+            (see docs/ota.md).
+
+    config UART_OTA_UART_NUM
+        int "UART port number"
+        default 0
+        range 0 1
+        depends on UART_OTA_ENABLE
+
+    config UART_OTA_PROJECT_NAME
+        string "Accepted project name"
+        default "tim"
+        depends on UART_OTA_ENABLE
+        help
+            Only images whose project name (the name in project() of the
+            top-level CMakeLists.txt) equals this are selected for boot.
+            Prevents booting the image of another project such as the NCAP.
+
+    config UART_OTA_SESSION_TIMEOUT_MS
+        int "Session inactivity timeout (ms)"
+        default 30000
+        range 5000 600000
+        depends on UART_OTA_ENABLE
+        help
+            An unfinished transfer is aborted and log output is restored
+            when no valid frame arrives for this long.
+
+    config UART_OTA_TASK_PRIORITY
+        int "Receiver task priority"
+        default 3
+        range 1 20
+        depends on UART_OTA_ENABLE
+
+endmenu

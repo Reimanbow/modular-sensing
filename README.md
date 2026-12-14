@@ -108,6 +108,8 @@ python3 tools/dev.py <ncap|tim|writer> menuconfig
 python3 tools/dev.py <ncap|tim|writer> erase   [-p PORT]   # erase the whole flash
 ```
 
+On this branch the TIM can also be updated over UART while it runs (OTA). See [docs/ota.md](docs/ota.md).
+
 The TIM enters light sleep, so the ESP32-H2's built-in USB (`/dev/ttyACM*`) disconnects. On the DevKitM, use the USB port on the UART side.
 
 ### 4. Write a sensor module
@@ -171,6 +173,7 @@ The status of each TIM is shown:
 - [docs/sensor_script.md](docs/sensor_script.md) — sensor script instructions
 - [docs/adding_a_sensor.md](docs/adding_a_sensor.md) — how to make a new sensor module
 - [docs/ieee1451_scope.md](docs/ieee1451_scope.md) — implemented scope of IEEE 1451.0
+- [docs/ota.md](docs/ota.md) — updating the TIM over UART (OTA)
 - [hardware/README.md](hardware/README.md) — boards
 
 ## Related paper

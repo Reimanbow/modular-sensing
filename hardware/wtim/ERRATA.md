@@ -15,8 +15,8 @@ cannot be reworked.
 
 Workaround: the floating GPIO8 sometimes reads high, so the first UART flash
 may succeed by chance after a few attempts. Later updates have to go over
-the air (OTA). OTA support is kept on a separate branch for v2.0 boards and
-is not part of this branch.
+the air (OTA). This branch includes OTA over UART0 for v2.0 boards; see
+[docs/ota.md](../../docs/ota.md).
 
 Fixed in v3: GPIO8 pulled up to 3V3 with 10 kΩ.
 

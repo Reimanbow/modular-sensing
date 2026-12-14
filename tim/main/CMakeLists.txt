@@ -27,4 +27,5 @@ idf_component_register(
         esp_pm
         esp_timer
         nvs_flash
+        uart_ota
         vfs)

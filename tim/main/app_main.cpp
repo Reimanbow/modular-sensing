@@ -17,6 +17,9 @@
 #if CONFIG_PM_ENABLE
 #include <esp_pm.h>
 #endif
+#if CONFIG_UART_OTA_ENABLE
+#include <uart_ota.h>
+#endif
 
 #include <args/error_codes.h>
 #include <thread_comm.h>
@@ -47,6 +50,11 @@ extern void tim_task(void *arg);
 
 extern "C" void app_main(void)
 {
+#if CONFIG_UART_OTA_ENABLE
+    /* Start the update path first, so updates work even if later initialization fails. */
+    ESP_ERROR_CHECK(uart_ota_start());
+#endif
+
     esp_vfs_eventfd_config_t eventfd_config = { .max_fds = 3 };
     ESP_ERROR_CHECK(esp_vfs_eventfd_register(&eventfd_config));
     ESP_ERROR_CHECK(nvs_flash_init());

@@ -23,6 +23,8 @@ Usage:
     python tools/dev.py <project> run     [-p PORT]   # build -> flash -> monitor
     python tools/dev.py <project> erase   [-p PORT]   # erase the whole flash (incl. NVS)
     python tools/dev.py writer image <sensor> [-p PORT] # write an EEPROM image -> monitor
+    python tools/dev.py tim ota <flash|info|confirm|reboot|abort> [-p PORT]
+                                                      # update over UART (docs/ota.md)
     python tools/dev.py <project> idf <args...>       # any idf.py command
 
     <project>: ncap | tim | writer
@@ -133,6 +135,21 @@ class Project:
                  "-b", baud, "--before", "default-reset", "--after", "hard-reset",
                  "write-flash", self.partition_offset("teds"), blob])
 
+    def ota(self, action, port, image=None, force=False, no_confirm=False):
+        """Run tools/uart_ota.py against a running TIM (UART OTA, docs/ota.md)."""
+        cmd = [sys.executable, ROOT / "tools" / "uart_ota.py", "--port", find_port(port), action]
+        if action == "flash":
+            if image is None:
+                self.require_build()
+                desc = json.loads((self.build / "project_description.json").read_text())
+                image = self.build / desc["app_bin"]
+            cmd.append(image)
+            if force:
+                cmd.append("--force")
+            if no_confirm:
+                cmd.append("--no-confirm")
+        run(cmd)
+
     def monitor(self, port, baud):
         self.require_build()
         desc = json.loads((self.build / "project_description.json").read_text())
@@ -197,11 +214,19 @@ def main():
     p.add_argument("sensor", help="directory name under teds/sensors/")
     p.add_argument("-p", "--port")
     p.add_argument("-b", "--baud", default="460800")
+    p = sub.add_parser("ota", help="tim only: update over UART while the TIM runs")
+    p.add_argument("action", choices=("flash", "info", "confirm", "reboot", "abort"))
+    p.add_argument("-p", "--port")
+    p.add_argument("--image", help="image to send (default: the build output)")
+    p.add_argument("--force", action="store_true", help="write even if the same image is running")
+    p.add_argument("--no-confirm", action="store_true", help="do not confirm after the reboot")
     a = parser.parse_args()
     proj = Project(a.project)
     if a.cmd == "image" and a.project != "writer":
         sys.exit("error: 'image' is only for the writer project")
-    if a.cmd in ("flash", "monitor", "run", "image", "erase"):
+    if a.cmd == "ota" and a.project != "tim":
+        sys.exit("error: 'ota' is only for the tim project")
+    if a.cmd in ("flash", "monitor", "run", "image", "erase", "ota"):
         ensure_host_tools()
 
     if a.cmd == "menuconfig":
@@ -223,6 +248,8 @@ def main():
         port = find_port(a.port)
         proj.write_image(a.sensor, port, a.baud)
         proj.monitor(port, "115200")
+    elif a.cmd == "ota":
+        proj.ota(a.action, a.port, a.image, a.force, a.no_confirm)
 
 
 if __name__ == "__main__":
